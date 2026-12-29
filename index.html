@@ -48,21 +48,55 @@
     <main class="stage-wrap">
       <canvas id="gameCanvas" width="960" height="540" aria-label="Fjord Periscope game canvas"></canvas>
 
-      <!-- Menu Overlay -->
+      <!-- Main Menu Overlay -->
       <section id="menuOverlay" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
-        <div class="overlay-card">
-          <img src="assets/icons/periscope.svg" alt="Periscope emblem" class="hero-icon" width="60" height="60" />
+        <div class="overlay-card menu-card">
+          <div class="menu-aurora-bar" aria-hidden="true"></div>
+          <img src="assets/icons/periscope.svg" alt="Fjord Periscope emblem" class="hero-icon" width="64" height="64" />
+          <p class="menu-kicker">ARCTIC PHYSICS PUZZLE</p>
           <h2 id="menuTitle">Fjord Periscope</h2>
           <p class="overlay-copy">
-            Aim the brass periscope, breach the glacial waters, and bounce your signal orb off ice mirrors to light the lighthouse beacon.
+            Navigate the narrow frozen fjord channel. Rotate the glacier-flow periscope prism, breach the icy water, and ricochet off glacier mirrors to ignite the lighthouse beacon.
           </p>
-          <div class="level-picker">
-            <button id="btnPlayLevel1" class="btn btn-primary" type="button">Play Level 1</button>
-            <button id="btnPlayLevel2" class="btn btn-secondary" type="button">Play Level 2</button>
+
+          <!-- Primary Menu Buttons -->
+          <div id="menuMainView" class="menu-buttons">
+            <button id="btnPlay" class="btn btn-primary btn-lg" type="button">▶ Play</button>
+            <button id="btnOpenLevels" class="btn btn-secondary" type="button">Level Selection</button>
+            <button id="btnOpenInstructions" class="btn btn-secondary" type="button">Instructions</button>
+            <button id="btnMenuMute" class="btn btn-ghost" type="button" aria-pressed="false">🔊 Sound: On</button>
           </div>
-          <p class="controls-hint">
-            Drag anywhere on the water to aim &amp; pull back for power · Or use <strong>↑↓ / ←→</strong> &amp; <strong>Space</strong> to fire · <strong>R</strong> to reset
-          </p>
+
+          <!-- Level Selection Panel -->
+          <div id="menuLevelsView" class="menu-subview" hidden>
+            <h3 class="subview-title">Select Fjord Channel</h3>
+            <div class="level-grid">
+              <button id="btnPlayLevel1" class="level-tile" type="button">
+                <span class="tile-num">01</span>
+                <span class="tile-name">Calm Inlet</span>
+                <span class="tile-meta">1 Mirror · Calm</span>
+              </button>
+              <button id="btnPlayLevel2" class="level-tile" type="button">
+                <span class="tile-num">02</span>
+                <span class="tile-name">Twin Currents</span>
+                <span class="tile-meta">2 Mirrors · Wind →</span>
+              </button>
+            </div>
+            <button id="btnLevelsBack" class="btn btn-ghost" type="button">← Back to Menu</button>
+          </div>
+
+          <!-- Instructions Panel -->
+          <div id="menuInstructionsView" class="menu-subview" hidden>
+            <h3 class="subview-title">How to Navigate</h3>
+            <ul class="instructions-list">
+              <li><strong>Rotate Prism:</strong> Drag on the channel, use the slider, or press <kbd>Q</kbd>/<kbd>E</kbd> &amp; <kbd>↑</kbd>/<kbd>↓</kbd>.</li>
+              <li><strong>Adjust Power:</strong> Pull distance on canvas, slider, or <kbd>←</kbd>/<kbd>→</kbd>.</li>
+              <li><strong>Launch Probe:</strong> Release drag, click <em>Launch Probe</em>, or press <kbd>Space</kbd>.</li>
+              <li><strong>Surfaces:</strong> <em>Ice Mirrors</em> reflect cleanly; <em>Glacier Walls</em> block; <em>Safe Route</em> ticks guide your shot.</li>
+              <li><strong>Shortcuts:</strong> <kbd>R</kbd> reset level · <kbd>M</kbd> toggle sound.</li>
+            </ul>
+            <button id="btnInstructionsBack" class="btn btn-ghost" type="button">← Back to Menu</button>
+          </div>
         </div>
       </section>
 
@@ -83,8 +117,10 @@
     <!-- Compact Bottom Control Bar -->
     <footer class="control-bar" aria-label="Aiming controls">
       <div class="slider-group">
-        <label for="angleSlider">Angle <span id="angleVal">38°</span></label>
+        <label for="angleSlider">Prism <span id="angleVal">38°</span></label>
+        <button id="btnRotateCCW" class="btn btn-ghost btn-tiny" type="button" title="Rotate prism counterclockwise (Q)">↺</button>
         <input id="angleSlider" type="range" min="10" max="82" value="38" step="1" />
+        <button id="btnRotateCW" class="btn btn-ghost btn-tiny" type="button" title="Rotate prism clockwise (E)">↻</button>
       </div>
       <div class="slider-group">
         <label for="powerSlider">Power <span id="powerVal">72%</span></label>
