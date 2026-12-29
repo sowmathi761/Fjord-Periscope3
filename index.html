@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fjord Periscope</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/periscope.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud" aria-label="Game status">
+      <div class="hud-brand">
+        <img src="assets/icons/periscope.svg" alt="" class="hud-icon" width="28" height="28" />
+        <div>
+          <h1 class="hud-title">Fjord Periscope</h1>
+          <span class="hud-subtitle" id="levelName">Level 1 · Calm Inlet</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="Current level">
+          <span class="stat-label">LEVEL</span>
+          <span class="stat-value" id="hudLevel">1 / 2</span>
+        </div>
+        <div class="stat-pill" title="Shots fired / Par">
+          <span class="stat-label">SHOTS</span>
+          <span class="stat-value" id="hudShots">0</span>
+        </div>
+        <div class="stat-pill" title="Stars collected">
+          <span class="stat-label">STARS</span>
+          <span class="stat-value stars-text" id="hudStars">☆☆☆</span>
+        </div>
+        <div class="stat-pill" id="windPill" title="Fjord wind">
+          <span class="stat-label">WIND</span>
+          <span class="stat-value" id="hudWind">Calm</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btnReset" class="btn btn-ghost" type="button" title="Restart level (R)">Reset</button>
+        <button id="btnMute" class="btn btn-ghost" type="button" title="Toggle sound (M)" aria-pressed="false">Sound: On</button>
+      </div>
+    </header>
+
+    <!-- Main Canvas Container -->
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Fjord Periscope game canvas"></canvas>
+
+      <!-- Menu Overlay -->
+      <section id="menuOverlay" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="overlay-card">
+          <img src="assets/icons/periscope.svg" alt="Periscope emblem" class="hero-icon" width="60" height="60" />
+          <h2 id="menuTitle">Fjord Periscope</h2>
+          <p class="overlay-copy">
+            Aim the brass periscope, breach the glacial waters, and bounce your signal orb off ice mirrors to light the lighthouse beacon.
+          </p>
+          <div class="level-picker">
+            <button id="btnPlayLevel1" class="btn btn-primary" type="button">Play Level 1</button>
+            <button id="btnPlayLevel2" class="btn btn-secondary" type="button">Play Level 2</button>
+          </div>
+          <p class="controls-hint">
+            Drag anywhere on the water to aim &amp; pull back for power · Or use <strong>↑↓ / ←→</strong> &amp; <strong>Space</strong> to fire · <strong>R</strong> to reset
+          </p>
+        </div>
+      </section>
+
+      <!-- Level Complete Overlay -->
+      <section id="completeOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+        <div class="overlay-card">
+          <h2 id="completeTitle">Beacon Lit!</h2>
+          <div class="result-stars" id="resultStars">★★★</div>
+          <p class="overlay-copy" id="resultSummary">Cleared in 1 shot.</p>
+          <div class="level-picker">
+            <button id="btnReplay" class="btn btn-secondary" type="button">Replay</button>
+            <button id="btnNext" class="btn btn-primary" type="button">Next Level</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Compact Bottom Control Bar -->
+    <footer class="control-bar" aria-label="Aiming controls">
+      <div class="slider-group">
+        <label for="angleSlider">Angle <span id="angleVal">38°</span></label>
+        <input id="angleSlider" type="range" min="10" max="82" value="38" step="1" />
+      </div>
+      <div class="slider-group">
+        <label for="powerSlider">Power <span id="powerVal">72%</span></label>
+        <input id="powerSlider" type="range" min="25" max="100" value="72" step="1" />
+      </div>
+      <button id="btnFire" class="btn btn-accent" type="button">Launch Probe</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
