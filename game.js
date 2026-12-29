@@ -1342,6 +1342,11 @@
       this._syncHUD();
     }
 
+    rotatePrism(deltaDeg) {
+      this.angleDeg = Math.round(Math.max(10, Math.min(82, this.angleDeg + deltaDeg)));
+      this._syncSliders();
+    }
+
     fire() {
       if (this.mode !== 'PLAYING' || this.probe) return;
       const rad = (this.angleDeg * Math.PI) / 180;
