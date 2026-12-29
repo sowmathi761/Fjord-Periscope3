@@ -497,6 +497,7 @@
       this._drawSkyAndAurora(ctx);
       this._drawGlaciersAndMountains(ctx);
       this._drawSnowyShoresAndPines(ctx);
+      this._drawChannelGuides(ctx, level);
       this._drawTrajectory(ctx, level, angleDeg, powerPct, !probe);
       this._drawBlocks(ctx, level.blocks);
       this._drawMirrors(ctx, level.mirrors);
@@ -849,6 +850,59 @@
       }
     }
 
+    _drawChannelGuides(ctx, level) {
+      // Playable area boundary frame
+      ctx.save();
+      ctx.strokeStyle = 'rgba(130, 224, 248, 0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeRect(10, 10, CONFIG.width - 20, CONFIG.height - 20);
+      ctx.setLineDash([]);
+
+      // Room section dividers & subtle labels
+      if (Array.isArray(level.rooms)) {
+        ctx.font = '600 10px "Segoe UI", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        for (let i = 0; i < level.rooms.length; i++) {
+          const room = level.rooms[i];
+          if (i > 0) {
+            ctx.strokeStyle = 'rgba(175, 232, 250, 0.2)';
+            ctx.setLineDash([4, 6]);
+            ctx.beginPath();
+            ctx.moveTo(room.x - 7, 18);
+            ctx.lineTo(room.x - 7, CONFIG.waterLevel - 6);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = 'rgba(200, 238, 252, 0.55)';
+          ctx.fillText(room.label, room.x + room.w * 0.5, 28);
+        }
+      }
+
+      // Safe navigation route guide path
+      if (Array.isArray(level.safeRoute) && level.safeRoute.length > 1) {
+        ctx.strokeStyle = 'rgba(92, 232, 210, 0.32)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 8]);
+        ctx.beginPath();
+        level.safeRoute.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Route waypoint dots
+        ctx.fillStyle = 'rgba(128, 245, 224, 0.5)';
+        for (const pt of level.safeRoute) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
     _drawBlocks(ctx, blocks) {
       for (const b of blocks) {
         if (b.kind === 'wood') {
@@ -865,6 +919,30 @@
           ctx.moveTo(b.x + 4, b.y + b.h * 0.5);
           ctx.lineTo(b.x + b.w - 4, b.y + b.h * 0.5);
           ctx.stroke();
+        } else if (b.kind === 'icePlatform') {
+          ctx.fillStyle = '#5bb8d6';
+          ctx.beginPath();
+          ctx.roundRect(b.x, b.y, b.w, b.h, 5);
+          ctx.fill();
+          ctx.fillStyle = '#e7f8ff';
+          ctx.beginPath();
+          ctx.roundRect(b.x + 1, b.y, b.w - 2, 6, 3);
+          ctx.fill();
+        } else if (b.kind === 'glacier') {
+          ctx.fillStyle = '#3f96b8';
+          ctx.beginPath();
+          ctx.roundRect(b.x, b.y, b.w, b.h, 6);
+          ctx.fill();
+          ctx.fillStyle = '#87d8f0';
+          ctx.beginPath();
+          ctx.moveTo(b.x + 4, b.y + 4);
+          ctx.lineTo(b.x + b.w * 0.55, b.y + 4);
+          ctx.lineTo(b.x + b.w * 0.3, b.y + b.h - 4);
+          ctx.lineTo(b.x + 4, b.y + b.h - 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = 'rgba(235, 250, 255, 0.85)';
+          ctx.fillRect(b.x + 2, b.y, b.w - 4, 6);
         } else {
           ctx.fillStyle = b.kind === 'cliff' ? '#253947' : '#314957';
           ctx.beginPath();
