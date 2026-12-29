@@ -126,7 +126,10 @@ body {
 .stage-wrap {
   position: relative;
   width: 100%;
+  max-width: 100%;
   aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 160px);
+  margin: 0 auto;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border-frost);
@@ -138,8 +141,34 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
   cursor: crosshair;
   touch-action: none;
+}
+
+@media (max-width: 680px) {
+  body {
+    padding: 8px;
+  }
+
+  .hud {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .stat-pill {
+    min-width: 54px;
+    padding: 3px 7px;
+  }
+
+  .control-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .stage-wrap {
+    max-height: calc(100vh - 210px);
+  }
 }
 
 /* Overlays */
