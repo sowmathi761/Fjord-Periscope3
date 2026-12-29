@@ -112,9 +112,22 @@ body {
   color: var(--text-main);
 }
 
-.stars-text {
-  color: var(--accent-beacon);
-  letter-spacing: 0.08em;
+.stat-pill.friction-zero {
+  border-color: rgba(92, 232, 210, 0.65);
+  background: rgba(18, 72, 76, 0.65);
+}
+
+.stat-pill.friction-zero .stat-value {
+  color: #7bf5df;
+}
+
+.stat-pill.friction-high {
+  border-color: rgba(224, 173, 92, 0.55);
+  background: rgba(68, 48, 22, 0.55);
+}
+
+.stat-pill.friction-high .stat-value {
+  color: #ffd082;
 }
 
 .hud-actions {

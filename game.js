@@ -63,10 +63,17 @@
         // Lighthouse stone base
         { x: 785, y: 335, w: 84, h: 205, kind: 'cliff' },
       ],
+      sentries: [
+        { x: 470, y: 268, minX: 390, maxX: 560, speed: 46, radius: 13, dir: 1 },
+      ],
+      icebergs: [
+        { x: 645, y: 240, w: 46, h: 36, minY: 225, maxY: 270, speed: 18, dir: 1, calving: false },
+      ],
+      frictionCycle: 0, // manual toggle only in tutorial
     },
     {
       id: 2,
-      name: 'Twin Currents',
+      name: 'High-Pressure Finale',
       par: 2,
       wind: 42, // gentle eastward fjord wind
       periscope: { x: 135, y: 400, angleDeg: 52, powerPct: 80 },
@@ -102,6 +109,105 @@
         // Lighthouse cliff
         { x: 790, y: 320, w: 86, h: 220, kind: 'cliff' },
       ],
+      sentries: [
+        { x: 345, y: 250, minX: 290, maxX: 430, speed: 78, radius: 13, dir: 1 },
+        { x: 650, y: 215, minX: 590, maxX: 735, speed: 68, radius: 13, dir: -1 },
+      ],
+      icebergs: [
+        { x: 465, y: 255, w: 48, h: 44, minY: 165, maxY: 310, speed: 46, dir: 1, calving: true },
+      ],
+      frictionCycle: 10,
+    },
+    {
+      id: 3,
+      name: 'Frozen Fjord',
+      par: 2,
+      wind: -32,
+      periscope: { x: 128, y: 396, angleDeg: 46, powerPct: 78 },
+      beacon: { x: 838, y: 175, radius: 24, towerHeight: 170 },
+      rooms: [
+        { label: 'DRIFT GATE', x: 16, w: 260 },
+        { label: 'SENTRY CORRIDOR', x: 290, w: 380 },
+        { label: 'ICE SPIRE', x: 684, w: 260 },
+      ],
+      safeRoute: [
+        { x: 128, y: 356 },
+        { x: 285, y: 210 },
+        { x: 495, y: 145 },
+        { x: 690, y: 228 },
+        { x: 825, y: 175 },
+      ],
+      stars: [
+        { x: 290, y: 220 },
+        { x: 495, y: 140 },
+        { x: 695, y: 210 },
+      ],
+      mirrors: [
+        { x1: 355, y1: 118, x2: 465, y2: 142, restitution: 0.94, kind: 'ice' },
+        { x1: 610, y1: 278, x2: 718, y2: 240, restitution: 0.96, kind: 'ice' },
+      ],
+      blocks: [
+        { x: 440, y: 255, w: 48, h: 98, kind: 'glacier' },
+        { x: 210, y: 348, w: 72, h: 16, kind: 'icePlatform' },
+        { x: 798, y: 305, w: 84, h: 235, kind: 'cliff' },
+      ],
+      sentries: [
+        { x: 350, y: 245, minX: 255, maxX: 415, speed: 112, radius: 13, dir: 1 },
+        { x: 585, y: 195, minX: 505, maxX: 670, speed: 126, radius: 13, dir: -1 },
+      ],
+      icebergs: [
+        { x: 315, y: 195, w: 42, h: 42, minY: 135, maxY: 295, speed: 68, dir: 1, calving: true },
+        { x: 545, y: 245, w: 44, h: 46, minY: 150, maxY: 315, speed: 60, dir: -1, calving: true },
+      ],
+      frictionCycle: 7.5,
+    },
+    {
+      id: 4,
+      name: 'Ultimate Fjord',
+      par: 3,
+      wind: 56,
+      periscope: { x: 120, y: 398, angleDeg: 50, powerPct: 84 },
+      beacon: { x: 842, y: 162, radius: 22, towerHeight: 185 },
+      rooms: [
+        { label: 'BREACH', x: 16, w: 235 },
+        { label: 'CALVING ZONE', x: 265, w: 240 },
+        { label: 'GAUNTLET', x: 519, w: 210 },
+        { label: 'SUMMIT', x: 743, w: 201 },
+      ],
+      safeRoute: [
+        { x: 120, y: 356 },
+        { x: 260, y: 195 },
+        { x: 430, y: 128 },
+        { x: 590, y: 258 },
+        { x: 740, y: 165 },
+        { x: 830, y: 162 },
+      ],
+      stars: [
+        { x: 270, y: 190 },
+        { x: 525, y: 245 },
+        { x: 725, y: 120 },
+      ],
+      mirrors: [
+        { x1: 315, y1: 105, x2: 418, y2: 128, restitution: 0.96, kind: 'ice' },
+        { x1: 525, y1: 298, x2: 635, y2: 264, restitution: 0.98, kind: 'ice' },
+        { x1: 685, y1: 108, x2: 775, y2: 132, restitution: 0.95, kind: 'ice' },
+      ],
+      blocks: [
+        { x: 382, y: 252, w: 42, h: 108, kind: 'glacier' },
+        { x: 645, y: 228, w: 44, h: 122, kind: 'glacier' },
+        { x: 800, y: 295, w: 86, h: 245, kind: 'cliff' },
+      ],
+      sentries: [
+        { x: 290, y: 235, minX: 225, maxX: 365, speed: 148, radius: 13, dir: 1 },
+        { x: 510, y: 185, minX: 435, maxX: 605, speed: 158, radius: 13, dir: -1 },
+        { x: 725, y: 220, minX: 660, maxX: 785, speed: 142, radius: 13, dir: 1 },
+      ],
+      icebergs: [
+        { x: 250, y: 175, w: 38, h: 42, minY: 120, maxY: 300, speed: 92, dir: 1, calving: true },
+        { x: 475, y: 260, w: 40, h: 46, minY: 135, maxY: 315, speed: 104, dir: -1, calving: true },
+        { x: 695, y: 195, w: 38, h: 40, minY: 125, maxY: 290, speed: 96, dir: 1, calving: true },
+      ],
+      frictionCycle: 5.5,
     },
   ];
 
@@ -500,7 +606,9 @@
       this._drawChannelGuides(ctx, level);
       this._drawTrajectory(ctx, level, angleDeg, powerPct, !probe);
       this._drawBlocks(ctx, level.blocks);
+      this._drawIcebergs(ctx, state.icebergs || []);
       this._drawMirrors(ctx, level.mirrors);
+      this._drawSentries(ctx, state.sentries || []);
       this._drawBeacon(ctx, level.beacon, beaconLit);
       this._drawStars(ctx, level.stars, collectedStars);
       this._drawIceFloes(ctx);
@@ -960,6 +1068,61 @@
       ctx.restore();
     }
 
+    _drawIcebergs(ctx, icebergs) {
+      for (const ice of icebergs) {
+        ctx.save();
+        ctx.fillStyle = ice.calving ? '#52b8d8' : '#73cce6';
+        ctx.beginPath();
+        ctx.roundRect(ice.x, ice.y, ice.w, ice.h, 6);
+        ctx.fill();
+
+        // Faceted crystalline highlight
+        ctx.fillStyle = 'rgba(225, 248, 255, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(ice.x + 3, ice.y + 3);
+        ctx.lineTo(ice.x + ice.w * 0.62, ice.y + 3);
+        ctx.lineTo(ice.x + ice.w * 0.35, ice.y + ice.h - 4);
+        ctx.lineTo(ice.x + 3, ice.y + ice.h - 4);
+        ctx.closePath();
+        ctx.fill();
+
+        // Snow top cap
+        ctx.fillStyle = '#effaff';
+        ctx.fillRect(ice.x + 2, ice.y, ice.w - 4, 6);
+        ctx.restore();
+      }
+    }
+
+    _drawSentries(ctx, sentries) {
+      for (const s of sentries) {
+        ctx.save();
+        // Sweeping searchlight cone
+        const coneGrad = ctx.createRadialGradient(s.x, s.y, 4, s.x, s.y, 58);
+        coneGrad.addColorStop(0, 'rgba(255, 110, 92, 0.42)');
+        coneGrad.addColorStop(1, 'rgba(255, 110, 92, 0)');
+        ctx.fillStyle = coneGrad;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 58, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sentry body
+        ctx.fillStyle = '#361d24';
+        ctx.strokeStyle = '#ff7b6b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Glowing eye
+        ctx.fillStyle = '#ff9887';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     _drawBlocks(ctx, blocks) {
       for (const b of blocks) {
         if (b.kind === 'wood') {
@@ -1135,6 +1298,10 @@
       this.collectedStars = new Set();
       this.beaconLit = false;
       this.isDragging = false;
+      this.frictionMode = 'HIGH'; // HIGH | ZERO
+      this.frictionTimer = 0;
+      this.sentries = [];
+      this.icebergs = [];
       this.lastTime = 0;
 
       this._bindUI();
@@ -1187,6 +1354,11 @@
         btnRotateCW: document.getElementById('btnRotateCW'),
         btnPlayLevel1: document.getElementById('btnPlayLevel1'),
         btnPlayLevel2: document.getElementById('btnPlayLevel2'),
+        btnPlayLevel3: document.getElementById('btnPlayLevel3'),
+        btnPlayLevel4: document.getElementById('btnPlayLevel4'),
+        btnFriction: document.getElementById('btnFriction'),
+        hudFriction: document.getElementById('hudFriction'),
+        frictionPill: document.getElementById('frictionPill'),
         btnReplay: document.getElementById('btnReplay'),
         btnNext: document.getElementById('btnNext'),
       };
@@ -1224,6 +1396,15 @@
 
       this.ui.btnPlayLevel1.addEventListener('click', () => this.loadLevel(0));
       this.ui.btnPlayLevel2.addEventListener('click', () => this.loadLevel(1));
+      if (this.ui.btnPlayLevel3) {
+        this.ui.btnPlayLevel3.addEventListener('click', () => this.loadLevel(2));
+      }
+      if (this.ui.btnPlayLevel4) {
+        this.ui.btnPlayLevel4.addEventListener('click', () => this.loadLevel(3));
+      }
+      if (this.ui.btnFriction) {
+        this.ui.btnFriction.addEventListener('click', () => this.toggleFriction());
+      }
       this.ui.btnReplay.addEventListener('click', () => this.loadLevel(this.levelIndex));
       this.ui.btnNext.addEventListener('click', () => {
         const nextIdx = (this.levelIndex + 1) % LEVELS.length;
@@ -1334,11 +1515,20 @@
       this.trail = [];
       this.collectedStars = new Set();
       this.beaconLit = false;
+      this.frictionMode = 'HIGH';
+      this.frictionTimer = 0;
+      this.sentries = (this.level.sentries || []).map((s) => ({ ...s }));
+      this.icebergs = (this.level.icebergs || []).map((ice) => ({ ...ice }));
       this.mode = 'PLAYING';
 
       this.ui.menuOverlay.classList.remove('visible');
       this.ui.completeOverlay.classList.remove('visible');
       this._syncSliders();
+      this._syncHUD();
+    }
+
+    toggleFriction() {
+      this.frictionMode = this.frictionMode === 'HIGH' ? 'ZERO' : 'HIGH';
       this._syncHUD();
     }
 
@@ -1385,6 +1575,17 @@
         const dir = this.level.wind > 0 ? '→' : '←';
         this.ui.hudWind.textContent = `${dir} ${Math.abs(this.level.wind)}`;
       }
+      if (this.ui.hudFriction) {
+        this.ui.hudFriction.textContent = this.frictionMode;
+      }
+      if (this.ui.frictionPill) {
+        this.ui.frictionPill.classList.toggle('friction-zero', this.frictionMode === 'ZERO');
+        this.ui.frictionPill.classList.toggle('friction-high', this.frictionMode === 'HIGH');
+      }
+      if (this.ui.btnFriction) {
+        this.ui.btnFriction.textContent =
+          this.frictionMode === 'ZERO' ? 'Friction: Zero' : 'Friction: High';
+      }
     }
 
     _completeLevel() {
@@ -1407,6 +1608,39 @@
 
     _update(dt) {
       this.particles.update(dt, this.level.wind);
+
+      // Update patrolling sentries
+      for (const s of this.sentries) {
+        s.x += s.speed * s.dir * dt;
+        if (s.x >= s.maxX) {
+          s.x = s.maxX;
+          s.dir = -1;
+        } else if (s.x <= s.minX) {
+          s.x = s.minX;
+          s.dir = 1;
+        }
+      }
+
+      // Update moving / calving icebergs
+      for (const ice of this.icebergs) {
+        ice.y += ice.speed * ice.dir * dt;
+        if (ice.y >= ice.maxY) {
+          ice.y = ice.maxY;
+          ice.dir = -1;
+        } else if (ice.y <= ice.minY) {
+          ice.y = ice.minY;
+          ice.dir = 1;
+        }
+      }
+
+      // Optional automatic room friction cycling on higher levels
+      if (this.mode === 'PLAYING' && this.level.frictionCycle > 0) {
+        this.frictionTimer += dt;
+        if (this.frictionTimer >= this.level.frictionCycle) {
+          this.frictionTimer = 0;
+          this.toggleFriction();
+        }
+      }
 
       if (!this.probe) return;
       this.probe.age += dt;
@@ -1437,6 +1671,35 @@
             }
           }
         });
+
+        // Apply extra drag in HIGH friction mode
+        if (this.probe && this.frictionMode === 'HIGH') {
+          this.probe.vx *= 0.996;
+          this.probe.vy *= 0.998;
+        }
+
+        // Iceberg collision checks
+        if (this.probe) {
+          for (const ice of this.icebergs) {
+            if (PhysicsEngine.resolveCircleAABB(this.probe, ice)) {
+              this.audio.playBounce('ice');
+              this.particles.emitSparks(this.probe.x, this.probe.y, '#9ee7f8', 10);
+            }
+          }
+        }
+
+        // Sentry hit check (resets probe with warning sparks)
+        if (this.probe) {
+          for (const s of this.sentries) {
+            if (Math.hypot(this.probe.x - s.x, this.probe.y - s.y) <= s.radius + this.probe.r) {
+              this.audio.playBounce('rock');
+              this.particles.emitSparks(this.probe.x, this.probe.y, '#ff7b6b', 18);
+              this.probe = null;
+              this.trail = [];
+              break;
+            }
+          }
+        }
 
         // Beacon hit check
         if (this.probe) {
@@ -1481,6 +1744,8 @@
         collectedStars: this.collectedStars,
         beaconLit: this.beaconLit,
         particles: this.particles,
+        sentries: this.sentries,
+        icebergs: this.icebergs,
       });
 
       requestAnimationFrame((t) => this._loop(t));

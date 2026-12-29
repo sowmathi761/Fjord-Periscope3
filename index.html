@@ -32,6 +32,10 @@
           <span class="stat-label">STARS</span>
           <span class="stat-value stars-text" id="hudStars">☆☆☆</span>
         </div>
+        <div class="stat-pill" id="frictionPill" title="Room friction state (F)">
+          <span class="stat-label">FRICTION</span>
+          <span class="stat-value" id="hudFriction">HIGH</span>
+        </div>
         <div class="stat-pill" id="windPill" title="Fjord wind">
           <span class="stat-label">WIND</span>
           <span class="stat-value" id="hudWind">Calm</span>
@@ -73,13 +77,23 @@
             <div class="level-grid">
               <button id="btnPlayLevel1" class="level-tile" type="button">
                 <span class="tile-num">01</span>
-                <span class="tile-name">Calm Inlet</span>
-                <span class="tile-meta">1 Mirror · Calm</span>
+                <span class="tile-name">Tutorial Inlet</span>
+                <span class="tile-meta">Slow Sentry · Calm</span>
               </button>
               <button id="btnPlayLevel2" class="level-tile" type="button">
                 <span class="tile-num">02</span>
-                <span class="tile-name">Twin Currents</span>
-                <span class="tile-meta">2 Mirrors · Wind →</span>
+                <span class="tile-name">High-Pressure</span>
+                <span class="tile-meta">Calving Ice · Friction</span>
+              </button>
+              <button id="btnPlayLevel3" class="level-tile" type="button">
+                <span class="tile-num">03</span>
+                <span class="tile-name">Frozen Fjord</span>
+                <span class="tile-meta">Fast Sentries · Drift</span>
+              </button>
+              <button id="btnPlayLevel4" class="level-tile" type="button">
+                <span class="tile-num">04</span>
+                <span class="tile-name">Ultimate Fjord</span>
+                <span class="tile-meta">Rapid Calving · Expert</span>
               </button>
             </div>
             <button id="btnLevelsBack" class="btn btn-ghost" type="button">← Back to Menu</button>
@@ -126,6 +140,7 @@
         <label for="powerSlider">Power <span id="powerVal">72%</span></label>
         <input id="powerSlider" type="range" min="25" max="100" value="72" step="1" />
       </div>
+      <button id="btnFriction" class="btn btn-secondary" type="button" title="Toggle room friction (F)">Friction: High</button>
       <button id="btnFire" class="btn btn-accent" type="button">Launch Probe</button>
     </footer>
   </div>
