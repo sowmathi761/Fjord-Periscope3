@@ -780,14 +780,53 @@
       ctx.save();
       ctx.translate(periscope.x, periscope.y);
 
-      // Vertical brass stem rising into the fjord
-      ctx.fillStyle = '#a47936';
-      ctx.fillRect(-10, 0, 20, CONFIG.height - periscope.y);
-      ctx.fillStyle = '#e0ad5c';
-      ctx.fillRect(-6, 0, 6, CONFIG.height - periscope.y);
+      // Alignment protractor arc (shows valid 10°–82° sweep)
+      ctx.strokeStyle = 'rgba(130, 224, 248, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 56, -(82 * Math.PI) / 180, -(10 * Math.PI) / 180);
+      ctx.stroke();
 
-      // Rotating turret head
+      // Degree tick marks along the alignment arc
+      for (let a = 15; a <= 80; a += 15) {
+        const tr = (a * Math.PI) / 180;
+        const inner = a % 30 === 0 ? 50 : 53;
+        ctx.strokeStyle = a % 30 === 0 ? 'rgba(205, 244, 255, 0.65)' : 'rgba(130, 224, 248, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(tr) * inner, -Math.sin(tr) * inner);
+        ctx.lineTo(Math.cos(tr) * 59, -Math.sin(tr) * 59);
+        ctx.stroke();
+      }
+
+      // Vertical glacier-flow rig base & brass stem
+      ctx.fillStyle = '#2d5b72';
+      ctx.beginPath();
+      ctx.roundRect(-22, 6, 44, 18, 6);
+      ctx.fill();
+      ctx.fillStyle = '#9be8ff';
+      ctx.fillRect(-16, 10, 32, 3);
+
+      ctx.fillStyle = '#a47936';
+      ctx.fillRect(-10, -2, 20, CONFIG.height - periscope.y + 2);
+      ctx.fillStyle = '#e0ad5c';
+      ctx.fillRect(-6, -2, 6, CONFIG.height - periscope.y + 2);
+
+      // Rotating prism stalk & head
+      ctx.save();
       ctx.rotate(-rad);
+
+      // Direction alignment laser line
+      ctx.strokeStyle = 'rgba(142, 240, 255, 0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(34, 0);
+      ctx.lineTo(68, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Prism stalk body
       ctx.fillStyle = '#c89445';
       ctx.beginPath();
       ctx.roundRect(-12, -11, 42, 22, 6);
@@ -798,11 +837,29 @@
       ctx.roundRect(-6, -8, 28, 6, 3);
       ctx.fill();
 
-      // Glowing glass lens
+      // Crystalline prism lens
       ctx.fillStyle = '#8ef0ff';
       ctx.beginPath();
-      ctx.ellipse(29, 0, 4, 8, 0, 0, Math.PI * 2);
+      ctx.moveTo(26, -9);
+      ctx.lineTo(35, 0);
+      ctx.lineTo(26, 9);
+      ctx.closePath();
       ctx.fill();
+      ctx.restore();
+
+      // On-rig direction angle readout badge
+      ctx.fillStyle = 'rgba(7, 24, 38, 0.82)';
+      ctx.strokeStyle = 'rgba(142, 240, 255, 0.5)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(-24, 28, 48, 18, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#c8f2ff';
+      ctx.font = '700 11px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${Math.round(angleDeg)}°`, 0, 37);
 
       ctx.restore();
     }
