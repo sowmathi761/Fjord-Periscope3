@@ -1012,11 +1012,53 @@
         btnFire: document.getElementById('btnFire'),
         btnReset: document.getElementById('btnReset'),
         btnMute: document.getElementById('btnMute'),
+        btnMenuMute: document.getElementById('btnMenuMute'),
+        btnPlay: document.getElementById('btnPlay'),
+        btnOpenLevels: document.getElementById('btnOpenLevels'),
+        btnOpenInstructions: document.getElementById('btnOpenInstructions'),
+        btnLevelsBack: document.getElementById('btnLevelsBack'),
+        btnInstructionsBack: document.getElementById('btnInstructionsBack'),
+        menuMainView: document.getElementById('menuMainView'),
+        menuLevelsView: document.getElementById('menuLevelsView'),
+        menuInstructionsView: document.getElementById('menuInstructionsView'),
+        btnRotateCCW: document.getElementById('btnRotateCCW'),
+        btnRotateCW: document.getElementById('btnRotateCW'),
         btnPlayLevel1: document.getElementById('btnPlayLevel1'),
         btnPlayLevel2: document.getElementById('btnPlayLevel2'),
         btnReplay: document.getElementById('btnReplay'),
         btnNext: document.getElementById('btnNext'),
       };
+
+      const showMenuView = (view) => {
+        this.ui.menuMainView.hidden = view !== 'main';
+        this.ui.menuLevelsView.hidden = view !== 'levels';
+        this.ui.menuInstructionsView.hidden = view !== 'instructions';
+      };
+
+      const syncMuteUI = (muted) => {
+        this.ui.btnMute.textContent = muted ? 'Sound: Off' : 'Sound: On';
+        this.ui.btnMute.setAttribute('aria-pressed', String(muted));
+        if (this.ui.btnMenuMute) {
+          this.ui.btnMenuMute.textContent = muted ? '🔇 Sound: Off' : '🔊 Sound: On';
+          this.ui.btnMenuMute.setAttribute('aria-pressed', String(muted));
+        }
+      };
+
+      if (this.ui.btnPlay) {
+        this.ui.btnPlay.addEventListener('click', () => this.loadLevel(this.levelIndex));
+      }
+      if (this.ui.btnOpenLevels) {
+        this.ui.btnOpenLevels.addEventListener('click', () => showMenuView('levels'));
+      }
+      if (this.ui.btnOpenInstructions) {
+        this.ui.btnOpenInstructions.addEventListener('click', () => showMenuView('instructions'));
+      }
+      if (this.ui.btnLevelsBack) {
+        this.ui.btnLevelsBack.addEventListener('click', () => showMenuView('main'));
+      }
+      if (this.ui.btnInstructionsBack) {
+        this.ui.btnInstructionsBack.addEventListener('click', () => showMenuView('main'));
+      }
 
       this.ui.btnPlayLevel1.addEventListener('click', () => this.loadLevel(0));
       this.ui.btnPlayLevel2.addEventListener('click', () => this.loadLevel(1));
@@ -1028,10 +1070,19 @@
       this.ui.btnReset.addEventListener('click', () => this.loadLevel(this.levelIndex));
       this.ui.btnFire.addEventListener('click', () => this.fire());
       this.ui.btnMute.addEventListener('click', () => {
-        const muted = this.audio.toggleMute();
-        this.ui.btnMute.textContent = muted ? 'Sound: Off' : 'Sound: On';
-        this.ui.btnMute.setAttribute('aria-pressed', String(muted));
+        syncMuteUI(this.audio.toggleMute());
       });
+      if (this.ui.btnMenuMute) {
+        this.ui.btnMenuMute.addEventListener('click', () => {
+          syncMuteUI(this.audio.toggleMute());
+        });
+      }
+      if (this.ui.btnRotateCCW) {
+        this.ui.btnRotateCCW.addEventListener('click', () => this.rotatePrism(4));
+      }
+      if (this.ui.btnRotateCW) {
+        this.ui.btnRotateCW.addEventListener('click', () => this.rotatePrism(-4));
+      }
 
       this.ui.angleSlider.addEventListener('input', () => {
         this.angleDeg = Number(this.ui.angleSlider.value);
