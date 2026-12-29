@@ -35,6 +35,17 @@
       wind: 0, // horizontal acceleration in air (px/s²)
       periscope: { x: 145, y: 392, angleDeg: 42, powerPct: 74 },
       beacon: { x: 825, y: 245, radius: 26, towerHeight: 130 },
+      rooms: [
+        { label: 'BASIN', x: 16, w: 290 },
+        { label: 'MIRROR PASS', x: 320, w: 320 },
+        { label: 'BEACON BAY', x: 654, w: 290 },
+      ],
+      safeRoute: [
+        { x: 145, y: 356 },
+        { x: 365, y: 215 },
+        { x: 625, y: 152 },
+        { x: 810, y: 240 },
+      ],
       stars: [
         { x: 355, y: 248 },
         { x: 545, y: 175 },
@@ -47,6 +58,8 @@
       blocks: [
         // Low basalt rock shelf near the water
         { x: 430, y: 345, w: 96, h: 42, kind: 'rock' },
+        // Floating ice platform in basin
+        { x: 248, y: 352, w: 74, h: 16, kind: 'icePlatform' },
         // Lighthouse stone base
         { x: 785, y: 335, w: 84, h: 205, kind: 'cliff' },
       ],
@@ -58,6 +71,18 @@
       wind: 42, // gentle eastward fjord wind
       periscope: { x: 135, y: 400, angleDeg: 52, powerPct: 80 },
       beacon: { x: 830, y: 195, radius: 25, towerHeight: 155 },
+      rooms: [
+        { label: 'WEST LOCK', x: 16, w: 270 },
+        { label: 'GLACIER NARROWS', x: 300, w: 360 },
+        { label: 'EAST POINT', x: 674, w: 270 },
+      ],
+      safeRoute: [
+        { x: 135, y: 360 },
+        { x: 315, y: 215 },
+        { x: 485, y: 168 },
+        { x: 645, y: 258 },
+        { x: 815, y: 195 },
+      ],
       stars: [
         { x: 310, y: 230 },
         { x: 515, y: 315 },
@@ -70,8 +95,10 @@
       blocks: [
         // Floating wooden fjord crate obstacle
         { x: 385, y: 332, w: 72, h: 40, kind: 'wood' },
-        // Mid-fjord sea stack
-        { x: 505, y: 195, w: 46, h: 68, kind: 'rock' },
+        // Mid-fjord glacier wall / sea stack
+        { x: 505, y: 195, w: 46, h: 68, kind: 'glacier' },
+        // Ice platform ledge
+        { x: 225, y: 350, w: 68, h: 16, kind: 'icePlatform' },
         // Lighthouse cliff
         { x: 790, y: 320, w: 86, h: 220, kind: 'cliff' },
       ],
